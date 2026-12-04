@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import Swal from "sweetalert2"
 import { getUsers, createUser, updateUser, deleteUser } from "../../../services/users.service"
+import { getErrorMessage } from "../../../utils/notify"
 import "./AdminUsers.css"
 
 export default function AdminUsers() {
@@ -17,14 +18,28 @@ export default function AdminUsers() {
     }, [])
 
     async function fetchUsers() {
-        const data = await getUsers()
-        setUsers(data)
-        setLoading(false)
+        try {
+            const data = await getUsers()
+            setUsers(data)
+        } catch (error) {
+            Swal.fire({
+                icon: "error",
+                title: "Error",
+                text: getErrorMessage(error, "No pudimos cargar los usuarios."),
+            })
+        } finally {
+            setLoading(false)
+        }
     }
 
     async function onSubmit(data) {
         try {
             delete data.confirmPassword
+
+            // Al editar, dejar la contraseña vacía significa "mantener la actual"
+            if (editingUserId && !data.password) {
+                delete data.password
+            }
 
             if (editingUserId) {
                 await updateUser(editingUserId, data)
@@ -61,8 +76,9 @@ export default function AdminUsers() {
         if (user) {
             setValue("name", user.name)
             setValue("email", user.email)
-            setValue("birthDate", user.birthDate)
+            setValue("birthDate", user.birthDate ? user.birthDate.slice(0, 10) : "")
             setValue("province", user.province)
+            setValue("role", user.role)
             setEditingUserId(id)
             window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" })
         }
@@ -88,11 +104,11 @@ export default function AdminUsers() {
                 text: "El usuario fue eliminado correctamente.",
             })
             fetchUsers()
-        } catch {
+        } catch (error) {
             Swal.fire({
                 icon: "error",
                 title: "Error",
-                text: "Ocurrió un error al eliminar. Intentá de nuevo.",
+                text: getErrorMessage(error, "Error al intentar eliminar el usuario. Intentá de nuevo."),
             })
         }
     }
@@ -116,6 +132,7 @@ export default function AdminUsers() {
                                 <tr>
                                     <th>Nombre</th>
                                     <th>Email</th>
+                                    <th>Rol</th>
                                     <th>Provincia</th>
                                     <th>Nacimiento</th>
                                     <th>Acciones</th>
@@ -124,7 +141,7 @@ export default function AdminUsers() {
                             <tbody>
                                 {loading ? (
                                     <tr>
-                                        <td colSpan="5" className="loading-text">
+                                        <td colSpan="6" className="loading-text">
                                             Cargando usuarios...
                                         </td>
                                     </tr>
@@ -132,6 +149,7 @@ export default function AdminUsers() {
                                     <tr key={user.id}>
                                         <td><span className="product-name">{user.name}</span></td>
                                         <td>{user.email}</td>
+                                        <td>{user.role}</td>
                                         <td>{user.province}</td>
                                         <td className="product-date">
                                             {user.birthDate
@@ -256,6 +274,17 @@ export default function AdminUsers() {
                             />
                             {errors.birthDate && <p className="errors">{errors.birthDate.message}</p>}
                         </div>
+
+                        {/* El rol solo se puede cambiar al editar un usuario existente */}
+                        {editingUserId && (
+                            <div className="form-group">
+                                <label htmlFor="user-role">Rol</label>
+                                <select id="user-role" {...register("role")}>
+                                    <option value="client">Cliente</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+                        )}
 
                         <div className="form-actions">
                             <button

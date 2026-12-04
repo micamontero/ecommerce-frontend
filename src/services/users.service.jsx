@@ -1,22 +1,26 @@
-import axios from "axios"
-
-const URL_BASE = "https://6ab4a2ac24ee9d3caa1b97be.mockapi.io"
+import api from "./api"
 
 export async function getUsers() {
-    const response = await axios.get(`${URL_BASE}/users`)
+    const response = await api.get("/users")
     return response.data
 }
 
 export async function createUser(data) {
-    const response = await axios.post(`${URL_BASE}/users`, data)
+    const response = await api.post("/users", data)
+    return response.data
+}
+
+// Devuelve { token, user }
+export async function loginUser(credentials) {
+    const response = await api.post("/users/login", credentials)
     return response.data
 }
 
 export async function updateUser(id, data) {
-    const response = await axios.put(`${URL_BASE}/users/${id}`, data)
+    const response = await api.put(`/users/${id}`, data)
     return response.data
 }
 
 export async function deleteUser(id) {
-    await axios.delete(`${URL_BASE}/users/${id}`)
+    await api.delete(`/users/${id}`)
 }

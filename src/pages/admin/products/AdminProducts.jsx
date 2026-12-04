@@ -1,45 +1,81 @@
 import { useForm } from "react-hook-form"
 import "./AdminProducts.css"
 import Swal from "sweetalert2"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import ProductRow from "../../../components/product-row/ProductRow"
 import { getProducts, createProduct, updateProduct, deleteProduct } from "../../../services/product.service"
+import { getCategories } from "../../../services/category.service"
+import { getErrorMessage } from "../../../utils/notify"
 
 function AdminProducts() {
 
     const [products, setProducts] = useState([])
+    const [categories, setCategories] = useState([])
     const [editingProductId, setEditingProductId] = useState(null)
     const [loading, setLoading] = useState(true)
+    const formRef = useRef(null)
 
     // Hook de formularios
-    const { register, handleSubmit, setValue, reset, formState: { errors, isValid } } = useForm({ mode: "onBlur" })
+    const { register, handleSubmit, setValue, reset, formState: { errors, isValid } } = useForm({
+        mode: "onBlur",
+        defaultValues: { category: "", stock: 0 }
+    })
 
     useEffect(() => {
         obtenerProductos()
+        obtenerCategorias()
     }, [])
 
     async function obtenerProductos() {
         setLoading(true)
-        const data = await getProducts()
-        setProducts(data)
-        setLoading(false)
+        try {
+            const data = await getProducts()
+            setProducts(data)
+        } catch (error) {
+            Swal.fire({
+                icon: "error",
+                title: "Error",
+                text: getErrorMessage(error, "No pudimos cargar los productos."),
+            })
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    async function obtenerCategorias() {
+        try {
+            const data = await getCategories()
+            setCategories(data)
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
+    // El formulario lleva imagen: se envía como FormData y Multer la sube a Cloudinary
+    function buildFormData(data) {
+        const formData = new FormData()
+        formData.append("name", data.name)
+        formData.append("price", data.price)
+        formData.append("description", data.description)
+        formData.append("category", data.category)
+        formData.append("stock", Number.isNaN(data.stock) ? 0 : data.stock)
+        if (data.image && data.image.length > 0) {
+            formData.append("image", data.image[0])
+        }
+        return formData
     }
 
     async function onSubmitForm(data) {
         try {
             if (editingProductId) {
-                // MODO EDICIÓN — PUT
-                const original = products.find(product => product.id === editingProductId)
-                await updateProduct(editingProductId, { ...data, createdAt: original?.createdAt })
+                await updateProduct(editingProductId, buildFormData(data))
                 Swal.fire({
                     icon: "success",
                     title: "Producto actualizado",
                     text: `El producto ${data.name} fue actualizado correctamente.`,
                 })
             } else {
-                // MODO CREACIÓN — POST
-                data.createdAt = new Date().toISOString()
-                await createProduct(data)
+                await createProduct(buildFormData(data))
                 Swal.fire({
                     icon: "success",
                     title: "Producto agregado",
@@ -47,7 +83,7 @@ function AdminProducts() {
                 })
             }
 
-            reset()                  // limpia el formulario
+            reset()                   // limpia el formulario
             setEditingProductId(null) // vuelve a modo creación
             obtenerProductos()        // actualiza la tabla
 
@@ -56,7 +92,7 @@ function AdminProducts() {
             Swal.fire({
                 icon: "error",
                 title: "Error",
-                text: "Ocurrió un error. Por favor intentá de nuevo.",
+                text: getErrorMessage(error, "Ocurrió un error. Por favor intentá de nuevo."),
             })
         }
     }
@@ -68,8 +104,10 @@ function AdminProducts() {
             setValue("price", productToEdit.price)
             setValue("description", productToEdit.description)
             setValue("category", productToEdit.category)
-            setValue("image", productToEdit.image)
+            setValue("stock", productToEdit.stock ?? 0)
             setEditingProductId(id)
+            formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+            document.getElementById("prod-name")?.focus({ preventScroll: true })
         }
     }
 
@@ -123,13 +161,14 @@ function AdminProducts() {
                                     <th>Nombre</th>
                                     <th>Fecha</th>
                                     <th>Precio</th>
+                                    <th>Stock</th>
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {loading ? (
                                     <tr>
-                                        <td colSpan="5" className="loading-text">
+                                        <td colSpan="6" className="loading-text">
                                             Cargando productos...
                                         </td>
                                     </tr>
@@ -148,7 +187,7 @@ function AdminProducts() {
             </section>
 
             {/* FORMULARIO */}
-            <section className="admin-form">
+            <section className="admin-form" ref={formRef}>
                 <div className="admin-form__inner">
 
                     <div className="admin-form__header">
@@ -208,35 +247,46 @@ function AdminProducts() {
                             <div className="form-group">
                                 <label htmlFor="prod-category">Categoría</label>
                                 <select id="prod-category" {...register("category", { required: true })}>
-                                    <option value="Single Origin">Single Origin</option>
-                                    <option value="Blend">Blend</option>
-                                    <option value="Accesorio">Accesorio</option>
-                                    <option value="Kit">Kit</option>
+                                    <option value="">Seleccioná una categoría</option>
+                                    {categories.map(category => (
+                                        <option key={category.id} value={category.name}>
+                                            {category.name}
+                                        </option>
+                                    ))}
                                 </select>
                             </div>
                             <div className="form-group">
-                                <label htmlFor="prod-image">URL Imagen</label>
+                                <label htmlFor="prod-image">Imagen</label>
                                 <input
-                                    type="url"
+                                    type="file"
                                     id="prod-image"
-                                    {...register("image", { required: true })}
-                                    placeholder="https://..."
+                                    accept="image/png, image/jpeg, image/webp"
+                                    {...register("image", {
+                                        required: editingProductId ? false : "Elegí una imagen para el producto."
+                                    })}
                                 />
+                                {editingProductId && (
+                                    <p className="form-hint">Dejalo vacío para conservar la imagen actual.</p>
+                                )}
+                                {errors.image && <p className="errors">{errors.image.message}</p>}
                             </div>
                         </div>
 
                         <div className="form-divider" />
 
-                        <div className="checkbox-group">
-                            <label>
-                                <input type="checkbox" {...register("premium")} /> Café Premium
-                            </label>
-                            <label>
-                                <input type="checkbox" {...register("envioGratis")} /> Envío Gratis
-                            </label>
-                            <label>
-                                <input type="checkbox" {...register("edicionLimitada")} /> Edición Limitada
-                            </label>
+                        <div className="form-group">
+                            <label htmlFor="prod-stock">Stock</label>
+                            <input
+                                type="number"
+                                id="prod-stock"
+                                min="0"
+                                {...register("stock", {
+                                    valueAsNumber: true,
+                                    min: { value: 0, message: "El stock no puede ser negativo." }
+                                })}
+                                placeholder="Ej: 25"
+                            />
+                            {errors.stock && <p className="errors">{errors.stock.message}</p>}
                         </div>
 
                         <div className="form-actions">

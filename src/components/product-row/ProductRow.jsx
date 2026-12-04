@@ -23,6 +23,7 @@ export default function ProductRow({ product, handleEdit, handleDelete }) {
             <td>
                 <span className="product-price">${product.price?.toLocaleString('es-AR')}</span>
             </td>
+            <td>{product.stock ?? 0}</td>
             <td>
                 <div className="table-actions">
                     <button className="btn-edit" onClick={() => handleEdit(product.id)}>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { useParams, Link } from "react-router"
 import { getProductById } from "../../services/product.service"
+import { useOrder } from "../../context/OrderContext"
 import "./ProductDetail.css"
 
 export default function ProductDetail() {
@@ -8,6 +9,7 @@ export default function ProductDetail() {
     const { id } = useParams()
     const [product, setProduct] = useState(null)
     const [loading, setLoading] = useState(true)
+    const { addItemToCart } = useOrder()
 
     useEffect(() => {
         async function fetchProduct() {
@@ -67,7 +69,13 @@ export default function ProductDetail() {
                         </ul>
 
                         <div className="product-detail__actions">
-                            <button className="btn-primary">Agregar al carrito</button>
+                            <button
+                                type="button"
+                                className="btn-primary"
+                                onClick={() => addItemToCart(product)}
+                            >
+                                Agregar al carrito
+                            </button>
                             <Link to="/products" className="btn-secondary">← Volver al shop</Link>
                         </div>
                     </div>

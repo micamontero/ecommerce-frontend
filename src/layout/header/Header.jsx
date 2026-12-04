@@ -1,10 +1,14 @@
 import { useState } from "react"
 import "./Header.css"
 import { NavLink, Link } from "react-router"
+import { useAuth } from "../../context/AuthContext"
+import { useOrder } from "../../context/OrderContext"
 
 function Header() {
 
     const [menuOpen, setMenuOpen] = useState(false)
+    const { user, role, isAuthenticated, logout } = useAuth()
+    const { count, openCart } = useOrder()
 
     function closeMenu() {
         setMenuOpen(false)
@@ -62,19 +66,60 @@ function Header() {
                                 Contacto
                             </NavLink>
                         </li>
+                        {role === "admin" && (
+                            <>
+                                <li>
+                                    <NavLink to="/admin" className="nav-link" onClick={closeMenu}>
+                                        Admin Productos
+                                    </NavLink>
+                                </li>
+                                <li>
+                                    <NavLink to="/admin/users" className="nav-link" onClick={closeMenu}>
+                                        Admin Usuarios
+                                    </NavLink>
+                                </li>
+                            </>
+                        )}
                     </ul>
 
                     <div className="navbar__actions">
                         <NavLink to="/products" className="navbar__icon" aria-label="Buscar" onClick={closeMenu}>
                             <i className="bi bi-search" />
                         </NavLink>
-                        <NavLink to="/register" className="navbar__icon" aria-label="Mi cuenta" onClick={closeMenu}>
-                            <i className="bi bi-person" />
-                        </NavLink>
-                        <a href="#" className="navbar__icon navbar__cart" aria-label="Carrito">
+
+                        {isAuthenticated ? (
+                            <>
+                                <span className="navbar__user" title={user?.email}>
+                                    {user?.avatar && (
+                                        <img src={user.avatar} alt={user.name} className="navbar__avatar" />
+                                    )}
+                                    <span className="navbar__user-name">
+                                        Hola, {user?.name || user?.email || role}
+                                    </span>
+                                </span>
+                                <button
+                                    type="button"
+                                    className="navbar__logout"
+                                    onClick={() => { logout(); closeMenu() }}
+                                >
+                                    Logout
+                                </button>
+                            </>
+                        ) : (
+                            <NavLink to="/login" className="navbar__login" onClick={closeMenu}>
+                                Login
+                            </NavLink>
+                        )}
+
+                        <button
+                            type="button"
+                            className="navbar__icon navbar__cart navbar__cart-button"
+                            aria-label={`Carrito, ${count} productos`}
+                            onClick={() => { openCart(); closeMenu() }}
+                        >
                             <i className="bi bi-bag" />
-                            <span className="navbar__cart-count">0</span>
-                        </a>
+                            <span className="navbar__cart-count">{count}</span>
+                        </button>
                     </div>
                 </div>
             </nav>

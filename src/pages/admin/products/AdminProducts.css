@@ -214,6 +214,7 @@
 .admin-form {
     padding: 0 0 100px;
     background-color: var(--color-bg);
+    scroll-margin-top: 100px;
 }
 
 .admin-form__inner {
@@ -270,6 +271,11 @@
 .form-group .errors{
     font-size: 10px;
     color: red;
+}
+
+.form-group .form-hint{
+    font-size: 11px;
+    color: var(--color-text-light);
 }
 
 .admin-form label {

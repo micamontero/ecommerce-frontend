@@ -1,27 +1,26 @@
-import axios from "axios"
-
-const URL_BASE = "https://6ab4a2ac24ee9d3caa1b97be.mockapi.io"
+import api from "./api"
 
 export async function getProducts() {
-    const response = await axios.get(`${URL_BASE}/products`)
+    const response = await api.get("/products")
     return response.data
 }
 
 export async function getProductById(id) {
-    const response = await axios.get(`${URL_BASE}/products/${id}`)
+    const response = await api.get(`/products/${id}`)
     return response.data
 }
 
+// Los datos se envían como FormData porque pueden incluir la imagen (Cloudinary)
 export async function createProduct(data) {
-    const response = await axios.post(`${URL_BASE}/products`, data)
+    const response = await api.post("/products", data)
     return response.data
 }
 
 export async function updateProduct(id, data) {
-    const response = await axios.put(`${URL_BASE}/products/${id}`, data)
+    const response = await api.put(`/products/${id}`, data)
     return response.data
 }
 
 export async function deleteProduct(id) {
-    await axios.delete(`${URL_BASE}/products/${id}`)
+    await api.delete(`/products/${id}`)
 }

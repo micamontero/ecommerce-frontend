@@ -1,5 +1,5 @@
 import "./About.css"
-import heroImg from "../../assets/images/avatar.jpeg"
+const heroImg = "https://res.cloudinary.com/rehrynlb/image/upload/v1795983699/avatar.jpg"
 
 export default function About() {
     return (

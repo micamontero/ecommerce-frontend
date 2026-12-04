@@ -1,6 +1,6 @@
 import { Link } from "react-router"
 import ProductContainer from "../../components/product-container/ProductContainer"
-import heroImg from "../../assets/images/hero.png"
+const heroImg = "https://res.cloudinary.com/rehrynlb/image/upload/v1795983573/hero.png"
 import "./Home.css"
 
 export default function Home() {

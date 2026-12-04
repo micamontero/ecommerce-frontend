@@ -71,6 +71,11 @@
     gap: 12px;
 }
 
+.product-card__actions .btn-primary{
+    cursor: pointer;
+    font-family: var(--font-text);
+}
+
 .product-card__link{
     font-size: 13px;
     font-weight: 500;

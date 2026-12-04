@@ -1,14 +1,23 @@
 import { useState } from "react"
 import { useForm, useWatch } from "react-hook-form"
-import { Link } from "react-router"
+import { Link, useLocation, useNavigate } from "react-router"
 import Swal from "sweetalert2"
-import { createUser } from "../../services/users.service"
+import { createUser, loginUser } from "../../services/users.service"
+import { useAuth } from "../../context/AuthContext"
+import { getErrorMessage } from "../../utils/notify"
 import "./Register.css"
 
 export default function Register() {
 
     const [showPassword, setShowPassword] = useState(false)
     const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+    const [submitting, setSubmitting] = useState(false)
+
+    const { login } = useAuth()
+    const navigate = useNavigate()
+    const location = useLocation()
+    // Si llegó desde "Finalizar compra", al registrarse vuelve al carrito
+    const from = location.state?.from || "/"
 
     const today = new Date().toISOString().split("T")[0]
 
@@ -23,22 +32,34 @@ export default function Register() {
     const password = useWatch({ control, name: "password" })
 
     async function onSubmit(data) {
+        setSubmitting(true)
         try {
             delete data.confirmPassword
+            const { email, password } = data
+
+            // 1) Se crea la cuenta con los datos del formulario
             await createUser(data)
-            Swal.fire({
+
+            // 2) Se inicia sesión automáticamente para que pueda pagar sin otro paso
+            const { token, user } = await loginUser({ email, password })
+            login(token, user)
+
+            await Swal.fire({
                 icon: "success",
                 title: "¡Cuenta creada!",
-                text: "Tu cuenta fue creada correctamente.",
+                text: "Ya iniciaste sesión. Ahora podés finalizar tu compra.",
             })
             reset()
+            navigate(from, { replace: true })
         } catch (error) {
             console.log(error)
             Swal.fire({
                 icon: "error",
                 title: "Error",
-                text: "Ocurrió un error al crear la cuenta. Intentá de nuevo.",
+                text: getErrorMessage(error, "Ocurrió un error al crear la cuenta. Intentá de nuevo."),
             })
+        } finally {
+            setSubmitting(false)
         }
     }
 
@@ -220,14 +241,14 @@ export default function Register() {
                                 <button
                                     type="submit"
                                     className="btn-primary"
-                                    disabled={!isValid}
+                                    disabled={!isValid || submitting}
                                 >
-                                    Crear cuenta
+                                    {submitting ? "Creando cuenta..." : "Crear cuenta"}
                                 </button>
                             </div>
 
                             <p className="register-login">
-                                ¿Ya tenés cuenta? <Link to="/login">Iniciá sesión</Link>
+                                ¿Ya tenés cuenta? <Link to="/login" state={{ from }}>Iniciá sesión</Link>
                             </p>
 
                         </form>

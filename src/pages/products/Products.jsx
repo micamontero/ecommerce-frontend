@@ -1,25 +1,42 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router"
 import { getProducts } from "../../services/product.service"
+import { getCategories } from "../../services/category.service"
 import ProductCard from "../../components/product-card/ProductCard"
+import { useAuth } from "../../context/AuthContext"
 import "./Products.css"
 
 export default function Products() {
 
     const [products, setProducts] = useState([])
+    const [categorias, setCategorias] = useState(["Todos"])
     const [loading, setLoading] = useState(true)
     const [categoria, setCategoria] = useState("Todos")
+    const { role } = useAuth()
 
+    // Las categorías se cargan desde /api/categories para que una nueva
+    // aparezca en el filtro sin tocar el código del frontend.
     useEffect(() => {
-        async function fetchProducts() {
-            const data = await getProducts()
-            setProducts(data)
-            setLoading(false)
+        async function fetchData() {
+            try {
+                const [productsData, categoriesData] = await Promise.all([
+                    getProducts(),
+                    getCategories()
+                ])
+                setProducts(productsData)
+                setCategorias(["Todos", ...categoriesData.map(c => c.name)])
+            } catch {
+                // Si falla /categories, caemos a las categorías de los productos
+                const productsData = await getProducts().catch(() => [])
+                setProducts(productsData)
+                const names = [...new Set(productsData.map(p => p.category).filter(Boolean))]
+                setCategorias(["Todos", ...names])
+            } finally {
+                setLoading(false)
+            }
         }
-        fetchProducts()
+        fetchData()
     }, [])
-
-    const categorias = ["Todos", "Single Origin", "Blend", "Accesorio", "Kit"]
 
     const productosFiltrados = categoria === "Todos"
         ? products
@@ -59,9 +76,11 @@ export default function Products() {
                         </div>
 
                         {/* ACCESO AL PANEL DE ADMINISTRACIÓN */}
-                        <Link to="/admin" className="filters__add-btn">
-                            <i className="bi bi-plus-lg" /> Agregar producto
-                        </Link>
+                        {role === "admin" && (
+                            <Link to="/admin" className="filters__add-btn">
+                                <i className="bi bi-plus-lg" /> Agregar producto
+                            </Link>
+                        )}
                     </aside>
 
                     {/* PRODUCTOS */}

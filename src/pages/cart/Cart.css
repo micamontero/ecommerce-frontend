@@ -1,0 +1,221 @@
+/* HERO */
+
+.cart-hero {
+    padding: 72px 0 48px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.cart-hero__subtitle {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.cart-hero__title {
+    font-family: var(--font-title);
+    font-size: 44px;
+    color: var(--color-dark);
+    margin-top: var(--spacing-sm);
+}
+
+/* CARRITO */
+
+.cart {
+    padding: 64px 0 96px;
+}
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: var(--spacing-xl);
+    align-items: start;
+}
+
+.cart-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    background-color: var(--color-white);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.cart-item__image {
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}
+
+.cart-item__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cart-item__name {
+    font-family: var(--font-title);
+    font-size: 18px;
+    color: var(--color-dark);
+}
+
+.cart-item__unit,
+.cart-item__qty {
+    font-size: 13px;
+    color: var(--color-text-light);
+}
+
+.cart-item__quantity {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-top: 4px;
+}
+
+.cart-item__quantity button {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    background: none;
+    color: var(--color-dark);
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.cart-item__quantity button:hover {
+    border-color: var(--color-dark);
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+.cart-item__quantity span {
+    font-size: 13px;
+    color: var(--color-text-light);
+}
+
+.cart-item__right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--spacing-sm);
+}
+
+.cart-item__subtotal {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--color-dark);
+}
+
+.cart-item__remove {
+    border: none;
+    background: none;
+    color: var(--color-text-light);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.cart-item__remove:hover {
+    color: var(--color-dark);
+}
+
+/* RESUMEN */
+
+.cart-summary {
+    background-color: var(--color-white);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.cart-summary h2 {
+    font-family: var(--font-title);
+    font-size: 24px;
+    color: var(--color-dark);
+}
+
+.cart-summary__row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--color-text-light);
+}
+
+.cart-summary__total {
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    padding-top: var(--spacing-md);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+.cart-summary__btn {
+    width: 100%;
+    cursor: pointer;
+    text-align: center;
+    font-family: var(--font-text);
+}
+
+.cart-summary .btn-secondary {
+    color: var(--color-text);
+    border-color: rgba(0, 0, 0, 0.25);
+}
+
+.cart-summary .btn-secondary:hover {
+    border-color: var(--color-dark);
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+.cart-summary__btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* VACÍO */
+
+.cart-empty {
+    text-align: center;
+    padding: 80px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.cart-empty i {
+    font-size: 48px;
+    color: var(--color-accent);
+}
+
+.cart-empty h2 {
+    font-family: var(--font-title);
+    font-size: 30px;
+    color: var(--color-dark);
+}
+
+.cart-empty p {
+    color: var(--color-text-light);
+}
+
+@media (max-width: 768px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+}

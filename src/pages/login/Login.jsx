@@ -1,11 +1,22 @@
 import { useState } from "react"
 import { useForm } from "react-hook-form"
-import { Link } from "react-router"
+import { Link, Navigate, useLocation, useNavigate } from "react-router"
+import Swal from "sweetalert2"
+import { loginUser } from "../../services/users.service"
+import { useAuth } from "../../context/AuthContext"
+import { getErrorMessage } from "../../utils/notify"
 import "./Login.css"
 
 export default function Login() {
 
     const [showPassword, setShowPassword] = useState(false)
+    const [submitting, setSubmitting] = useState(false)
+
+    const { login, isAuthenticated } = useAuth()
+    const navigate = useNavigate()
+    const location = useLocation()
+    // Si llegó desde "Finalizar compra", al iniciar sesión vuelve al carrito
+    const from = location.state?.from || "/"
 
     const {
         register,
@@ -13,9 +24,26 @@ export default function Login() {
         formState: { errors, isValid }
     } = useForm({ mode: "onBlur" })
 
-    function onSubmit(data) {
-        console.log("Login data:", data)
-        alert(`Bienvenida, ${data.email}`)
+    if (isAuthenticated) {
+        return <Navigate to={from} replace />
+    }
+
+    async function onSubmit(data) {
+        setSubmitting(true)
+        try {
+            // El backend devuelve { token, user }
+            const { token, user } = await loginUser(data)
+            login(token, user)
+            navigate(from, { replace: true })
+        } catch (error) {
+            Swal.fire({
+                icon: "error",
+                title: "No pudimos iniciar sesión",
+                text: getErrorMessage(error, "No se pudo conectar con el servidor."),
+            })
+        } finally {
+            setSubmitting(false)
+        }
     }
 
     return (
@@ -62,7 +90,7 @@ export default function Login() {
                                         id="login-password"
                                         {...register("password", {
                                             required: "La contraseña es obligatoria.",
-                                            minLength: { value: 6, message: "Mínimo 6 caracteres." }
+                                            minLength: { value: 4, message: "Mínimo 4 caracteres." }
                                         })}
                                         placeholder="Tu contraseña"
                                     />
@@ -82,14 +110,14 @@ export default function Login() {
                                 <button
                                     type="submit"
                                     className="btn-primary"
-                                    disabled={!isValid}
+                                    disabled={!isValid || submitting}
                                 >
-                                    Iniciar sesión
+                                    {submitting ? "Ingresando..." : "Iniciar sesión"}
                                 </button>
                             </div>
 
                             <p className="login-register">
-                                ¿No tenés cuenta? <Link to="/register">Registrate</Link>
+                                ¿No tenés cuenta? <Link to="/register" state={{ from }}>Registrate</Link>
                             </p>
 
                         </form>
