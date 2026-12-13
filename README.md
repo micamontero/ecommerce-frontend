@@ -30,8 +30,8 @@ AURA Coffee Roasters es una tienda online de cafés de especialidad, accesorios 
 ## Instalación
 
 ```bash
-git clone https://github.com/micamontero/aura-coffee-roasters.git
-cd aura-coffee-roasters
+git clone https://github.com/micamontero/ecommerce-frontend.git
+cd ecommerce-frontend
 npm install
 cp .env.example .env    # completá VITE_BACKEND_URL con la URL del backend
 npm run dev
