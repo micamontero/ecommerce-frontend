@@ -36,7 +36,6 @@ export default function AdminUsers() {
         try {
             delete data.confirmPassword
 
-            // Al editar, dejar la contraseña vacía significa "mantener la actual"
             if (editingUserId && !data.password) {
                 delete data.password
             }
@@ -115,7 +114,6 @@ export default function AdminUsers() {
 
     return (
         <>
-            {/* HERO */}
             <section className="admin-hero">
                 <div className="container-custom">
                     <span className="admin-hero__subtitle">Panel de control</span>
@@ -123,7 +121,6 @@ export default function AdminUsers() {
                 </div>
             </section>
 
-            {/* TABLA */}
             <section className="admin-users">
                 <div className="container-custom">
                     <div className="table-responsive">
@@ -180,7 +177,6 @@ export default function AdminUsers() {
                 </div>
             </section>
 
-            {/* FORMULARIO */}
             <section className="admin-form">
                 <div className="admin-form__inner">
                     <div className="admin-form__header">
@@ -275,7 +271,6 @@ export default function AdminUsers() {
                             {errors.birthDate && <p className="errors">{errors.birthDate.message}</p>}
                         </div>
 
-                        {/* El rol solo se puede cambiar al editar un usuario existente */}
                         {editingUserId && (
                             <div className="form-group">
                                 <label htmlFor="user-role">Rol</label>

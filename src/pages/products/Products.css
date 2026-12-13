@@ -1,4 +1,3 @@
-/* HERO */
 
 .products-hero {
     background-color: var(--color-dark);
@@ -22,8 +21,6 @@
     color: var(--color-white);
 }
 
-/* LAYOUT */
-
 .products-page {
     padding: 60px 0 80px;
 }
@@ -33,8 +30,6 @@
     gap: 48px;
     align-items: flex-start;
 }
-
-/* SIDEBAR */
 
 .filters {
     width: 220px;
@@ -93,8 +88,6 @@
     height: 15px;
 }
 
-/* ACCESO AL PANEL DE ADMINISTRACIÓN */
-
 .filters__add-btn {
     display: flex;
     align-items: center;
@@ -118,8 +111,6 @@
     background-color: #333333;
     border-color: #333333;
 }
-
-/* GRID */
 
 .products-container {
     flex: 1;
@@ -146,8 +137,6 @@
     letter-spacing: 1px;
     width: 100%;
 }
-
-/* RESPONSIVE */
 
 @media (max-width: 1024px) {
 

@@ -15,7 +15,6 @@ function AdminProducts() {
     const [loading, setLoading] = useState(true)
     const formRef = useRef(null)
 
-    // Hook de formularios
     const { register, handleSubmit, setValue, reset, formState: { errors, isValid } } = useForm({
         mode: "onBlur",
         defaultValues: { category: "", stock: 0 }
@@ -51,7 +50,6 @@ function AdminProducts() {
         }
     }
 
-    // El formulario lleva imagen: se envía como FormData y Multer la sube a Cloudinary
     function buildFormData(data) {
         const formData = new FormData()
         formData.append("name", data.name)
@@ -142,7 +140,6 @@ function AdminProducts() {
 
     return (
         <>
-            {/* HERO */}
             <section className="admin-hero">
                 <div className="container-custom">
                     <span className="admin-hero__subtitle">Panel de control</span>
@@ -150,7 +147,6 @@ function AdminProducts() {
                 </div>
             </section>
 
-            {/* TABLA */}
             <section className="admin-products">
                 <div className="container-custom">
                     <div className="table-responsive">
@@ -186,7 +182,6 @@ function AdminProducts() {
                 </div>
             </section>
 
-            {/* FORMULARIO */}
             <section className="admin-form" ref={formRef}>
                 <div className="admin-form__inner">
 

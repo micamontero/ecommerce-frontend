@@ -18,7 +18,6 @@ export default function Contact() {
 
     return (
         <>
-            {/* HERO */}
             <section className="contact-hero">
                 <div className="container-custom">
                     <span className="contact-hero__subtitle">Contacto</span>
@@ -26,11 +25,9 @@ export default function Contact() {
                 </div>
             </section>
 
-            {/* CONTENIDO */}
             <section className="contact-content">
                 <div className="container-custom contact-layout">
 
-                    {/* FORMULARIO */}
                     <div className="contact-form">
                         <h2>Envíanos un mensaje</h2>
                         <form onSubmit={handleSubmit(onSubmit)}>
@@ -84,7 +81,6 @@ export default function Contact() {
                         </form>
                     </div>
 
-                    {/* MAPA */}
                     <div className="contact-map">
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d103620.36386469044!2d-64.36415512369852!3d-31.367342484187922!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x943299b5a9782781%3A0x977d64294394e11b!2sCherry%20Season%20%7C%20Cerro!5e1!3m2!1ses!2sar!4v1781320375831!5m2!1ses!2sar"
@@ -98,7 +94,6 @@ export default function Contact() {
                 </div>
             </section>
 
-            {/* INFO CARDS */}
             <section className="contact-info">
                 <div className="container-custom contact-info__container">
                     <div className="info-card">

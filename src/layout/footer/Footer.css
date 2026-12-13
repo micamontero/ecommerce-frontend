@@ -114,12 +114,8 @@
     color: rgba(255, 255, 255, 0.5);
 }
 
-
-/* RESPONSIVE */
-
 @media (max-width: 768px) {
 
-    /* FOOTER */
     .footer__container {
         flex-direction: column;
         gap: 40px;

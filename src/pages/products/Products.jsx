@@ -14,8 +14,6 @@ export default function Products() {
     const [categoria, setCategoria] = useState("Todos")
     const { role } = useAuth()
 
-    // Las categorías se cargan desde /api/categories para que una nueva
-    // aparezca en el filtro sin tocar el código del frontend.
     useEffect(() => {
         async function fetchData() {
             try {
@@ -26,7 +24,6 @@ export default function Products() {
                 setProducts(productsData)
                 setCategorias(["Todos", ...categoriesData.map(c => c.name)])
             } catch {
-                // Si falla /categories, caemos a las categorías de los productos
                 const productsData = await getProducts().catch(() => [])
                 setProducts(productsData)
                 const names = [...new Set(productsData.map(p => p.category).filter(Boolean))]
@@ -44,7 +41,6 @@ export default function Products() {
 
     return (
         <>
-            {/* HERO */}
             <section className="products-hero">
                 <div className="container-custom">
                     <span className="products-hero__subtitle">Catálogo completo</span>
@@ -52,11 +48,9 @@ export default function Products() {
                 </div>
             </section>
 
-            {/* LAYOUT */}
             <section className="products-page">
                 <div className="container-custom products-layout">
 
-                    {/* SIDEBAR */}
                     <aside className="filters">
                         <h3>Filtros</h3>
                         <div className="filter-group">
@@ -75,7 +69,6 @@ export default function Products() {
                             ))}
                         </div>
 
-                        {/* ACCESO AL PANEL DE ADMINISTRACIÓN */}
                         {role === "admin" && (
                             <Link to="/admin" className="filters__add-btn">
                                 <i className="bi bi-plus-lg" /> Agregar producto
@@ -83,7 +76,6 @@ export default function Products() {
                         )}
                     </aside>
 
-                    {/* PRODUCTOS */}
                     <div className="products-container">
                         {loading ? (
                             <p className="loading-text">Cargando productos...</p>

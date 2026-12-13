@@ -1,5 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
-/* HEADER */
 
 .header {
     background-color: var(--color-bg);
@@ -8,8 +7,6 @@
     top: 0;
     z-index: 100;
 }
-
-/* NAVBAR */
 
 .navbar {
     display: flex;
@@ -21,16 +18,12 @@
     gap: 0 var(--spacing-lg);
 }
 
-/* FILA SUPERIOR: LOGO + TOGGLER */
-
 .navbar__top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex: 1;
 }
-
-/* NAVBAR HAMBURGUESA */
 
 .navbar-toggler {
     display: none;
@@ -45,8 +38,6 @@
 .navbar-toggler:focus {
     outline: none;
 }
-
-/* LOGO */
 
 .navbar__logo {
     display: flex;
@@ -71,8 +62,6 @@
     letter-spacing: 3px;
 }
 
-/* MENU (LINKS + ACTIONS) */
-
 .navbar-collapse {
     display: flex;
     align-items: center;
@@ -80,8 +69,6 @@
     flex: 1;
     gap: var(--spacing-lg);
 }
-
-/* NAV LINKS */
 
 .navbar__links {
     display: flex;
@@ -109,8 +96,6 @@
 .navbar__links a.active {
     color: var(--color-dark);
 }
-
-/* NAV ACTIONS */
 
 .navbar__actions {
     display: flex;
@@ -158,8 +143,6 @@
     justify-content: center;
 }
 
-/* SESIÓN */
-
 .navbar__user {
     display: flex;
     align-items: center;
@@ -200,8 +183,6 @@
     border-color: var(--color-dark);
     background-color: rgba(0, 0, 0, 0.04);
 }
-
-/* BUTTONS */
 
 .btn-primary {
     font-size: 12px;
@@ -246,7 +227,6 @@ html, body {
 
 @media (max-width: 768px) {
 
-    /* NAVBAR HAMBURGUESA — visible solo en móvil */
     .navbar {
         gap: 0;
     }
@@ -257,7 +237,6 @@ html, body {
         justify-content: center;
     }
 
-    /* MENU COLAPSADO — oculto hasta que se abre con useState */
     .navbar-collapse {
         display: none;
         flex-direction: column;

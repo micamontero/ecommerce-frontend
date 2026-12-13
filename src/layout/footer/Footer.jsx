@@ -1,7 +1,6 @@
 import "./Footer.css"
 import { Link, NavLink } from "react-router"
 
-
 function Footer() {
     return (
         <footer className="footer">

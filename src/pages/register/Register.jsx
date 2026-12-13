@@ -16,7 +16,6 @@ export default function Register() {
     const { login } = useAuth()
     const navigate = useNavigate()
     const location = useLocation()
-    // Si llegó desde "Finalizar compra", al registrarse vuelve al carrito
     const from = location.state?.from || "/"
 
     const today = new Date().toISOString().split("T")[0]
@@ -37,10 +36,8 @@ export default function Register() {
             delete data.confirmPassword
             const { email, password } = data
 
-            // 1) Se crea la cuenta con los datos del formulario
             await createUser(data)
 
-            // 2) Se inicia sesión automáticamente para que pueda pagar sin otro paso
             const { token, user } = await loginUser({ email, password })
             login(token, user)
 
@@ -65,7 +62,6 @@ export default function Register() {
 
     return (
         <>
-            {/* HERO */}
             <section className="register-hero">
                 <div className="container-custom">
                     <span className="register-hero__subtitle">Mi cuenta</span>
@@ -73,7 +69,6 @@ export default function Register() {
                 </div>
             </section>
 
-            {/* FORMULARIO */}
             <section className="register">
                 <div className="container-custom">
                     <div className="register-form">

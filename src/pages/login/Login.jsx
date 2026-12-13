@@ -15,7 +15,6 @@ export default function Login() {
     const { login, isAuthenticated } = useAuth()
     const navigate = useNavigate()
     const location = useLocation()
-    // Si llegó desde "Finalizar compra", al iniciar sesión vuelve al carrito
     const from = location.state?.from || "/"
 
     const {
@@ -31,7 +30,6 @@ export default function Login() {
     async function onSubmit(data) {
         setSubmitting(true)
         try {
-            // El backend devuelve { token, user }
             const { token, user } = await loginUser(data)
             login(token, user)
             navigate(from, { replace: true })
@@ -48,7 +46,6 @@ export default function Login() {
 
     return (
         <>
-            {/* HERO */}
             <section className="login-hero">
                 <div className="container-custom">
                     <span className="login-hero__subtitle">Mi cuenta</span>
@@ -56,7 +53,6 @@ export default function Login() {
                 </div>
             </section>
 
-            {/* FORMULARIO */}
             <section className="login">
                 <div className="container-custom">
                     <div className="login-form">

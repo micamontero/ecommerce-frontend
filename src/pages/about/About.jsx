@@ -4,7 +4,6 @@ const heroImg = "https://res.cloudinary.com/rehrynlb/image/upload/v1795983699/av
 export default function About() {
     return (
         <>
-            {/* HERO */}
             <section className="about-hero">
                 <div className="container-custom">
                     <span className="about-hero__subtitle">Nuestra historia</span>
@@ -19,7 +18,6 @@ export default function About() {
                 </div>
             </section>
 
-            {/* SOBRE EL PROYECTO */}
             <section className="about-project">
                 <div className="container-custom about-project__container">
 

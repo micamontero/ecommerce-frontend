@@ -10,7 +10,6 @@ export async function getProductById(id) {
     return response.data
 }
 
-// Los datos se envían como FormData porque pueden incluir la imagen (Cloudinary)
 export async function createProduct(data) {
     const response = await api.post("/products", data)
     return response.data

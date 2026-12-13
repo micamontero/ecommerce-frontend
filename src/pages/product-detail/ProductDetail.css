@@ -1,4 +1,3 @@
-/* BREADCRUMB */
 
 .breadcrumb {
     padding: 16px 0;
@@ -23,8 +22,6 @@
     margin: 0 4px;
 }
 
-/* DETALLE */
-
 .product-detail {
     padding: 80px 0;
 }
@@ -34,8 +31,6 @@
     gap: 80px;
     align-items: center;
 }
-
-/* IMAGEN */
 
 .product-detail__image {
     flex: 1;
@@ -54,8 +49,6 @@
     object-fit: contain;
     display: block;
 }
-
-/* CONTENIDO */
 
 .product-detail__content {
     flex: 1;
@@ -154,8 +147,6 @@
     padding: 80px 0;
     letter-spacing: 1px;
 }
-
-/* RESPONSIVE */
 
 @media (max-width: 768px) {
 

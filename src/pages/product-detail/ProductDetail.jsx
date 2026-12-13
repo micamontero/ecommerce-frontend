@@ -30,7 +30,6 @@ export default function ProductDetail() {
 
     return (
         <>
-            {/* BREADCRUMB */}
             <div className="breadcrumb">
                 <div className="container-custom">
                     <Link to="/">Inicio</Link>
@@ -41,16 +40,13 @@ export default function ProductDetail() {
                 </div>
             </div>
 
-            {/* DETALLE */}
             <section className="product-detail">
                 <div className="container-custom product-detail__container">
 
-                    {/* IMAGEN */}
                     <div className="product-detail__image">
                         <img src={product.image} alt={product.name} />
                     </div>
 
-                    {/* INFO */}
                     <div className="product-detail__content">
                         <span className="product-detail__category">{product.category}</span>
                         <h1 className="product-detail__title">{product.name}</h1>

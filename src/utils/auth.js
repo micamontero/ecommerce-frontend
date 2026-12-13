@@ -1,6 +1,4 @@
-// Lee el payload del JWT (segunda parte del token, en Base64).
-// Esto NO verifica la firma: solo sirve para leer datos como el rol.
-// La verificación real la hace el backend con JWT_SECRET.
+// Se lee el payload del JWT para mostrar el rol; la firma la valida el backend
 export function decodeToken(token) {
     try {
         const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")
@@ -21,7 +19,6 @@ export function clearSession() {
     localStorage.removeItem("user")
 }
 
-// Recupera la sesión guardada. Si el token no existe, está roto o venció, la limpia.
 export function getStoredSession() {
     const token = localStorage.getItem("token")
     if (!token) return null

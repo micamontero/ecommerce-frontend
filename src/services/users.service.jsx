@@ -10,7 +10,6 @@ export async function createUser(data) {
     return response.data
 }
 
-// Devuelve { token, user }
 export async function loginUser(credentials) {
     const response = await api.post("/users/login", credentials)
     return response.data

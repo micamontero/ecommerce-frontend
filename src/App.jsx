@@ -13,12 +13,12 @@ import Login from './pages/login/Login'
 import AdminUsers from './pages/admin/users/AdminUsers'
 import NotFound from './pages/not-found/NotFound'
 import Cart from './pages/cart/Cart'
+import Orders from './pages/orders/Orders'
 import PaymentSuccess from './pages/payment/PaymentSuccess'
 import PaymentFailure from './pages/payment/PaymentFailure'
 import PaymentPending from './pages/payment/PaymentPending'
 import ProtectedRoute from './components/protected-route/ProtectedRoute'
 import CartDrawer from './components/cart-drawer/CartDrawer'
-
 
 function App() {
 
@@ -32,7 +32,6 @@ function App() {
 
         <Routes>
 
-          {/* Rutas públicas */}
           <Route path="/" element={<Home />} />
           <Route path="/products/:id" element={<ProductDetail />} />
           <Route path="/products" element={<Products />} />
@@ -42,12 +41,19 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/cart" element={<Cart />} />
 
-          {/* Resultado del pago: a estas URLs vuelve MercadoPago */}
+          <Route
+            path="/orders"
+            element={
+              <ProtectedRoute>
+                <Orders />
+              </ProtectedRoute>
+            }
+          />
+
           <Route path="/payment/success" element={<PaymentSuccess />} />
           <Route path="/payment/failure" element={<PaymentFailure />} />
           <Route path="/payment/pending" element={<PaymentPending />} />
 
-          {/* Rutas de administración — solo para usuarios con rol admin */}
           <Route
             path="/admin"
             element={
@@ -65,7 +71,6 @@ function App() {
             }
           />
 
-          {/* Ruta comodín — 404 */}
           <Route path="*" element={<NotFound />} />
 
         </Routes>

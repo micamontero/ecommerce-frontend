@@ -1,11 +1,10 @@
 import axios from "axios"
 
-// Una única instancia de axios para toda la app: base URL y token en un solo lugar
+// Instancia única de axios: baseURL y token JWT en un solo lugar
 const api = axios.create({
     baseURL: `${import.meta.env.VITE_BACKEND_URL || "http://localhost:3000"}/api`
 })
 
-// Antes de cada petición, si hay sesión guardada, mandamos el token JWT
 api.interceptors.request.use(config => {
     const token = localStorage.getItem("token")
     if (token) {
@@ -14,8 +13,6 @@ api.interceptors.request.use(config => {
     return config
 })
 
-// El backend usa Mongoose (_id); los componentes esperan id.
-// También normalizamos la categoría populada a un string.
 function normalizeEntity(value) {
     if (Array.isArray(value)) {
         return value.map(normalizeEntity)

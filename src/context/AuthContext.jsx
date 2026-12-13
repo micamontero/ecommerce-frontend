@@ -5,7 +5,6 @@ const AuthContext = createContext()
 
 export function AuthProvider({ children }) {
 
-    // Al abrir la app se recupera la sesión guardada en localStorage
     const [session, setSession] = useState(getStoredSession)
 
     useEffect(() => {
@@ -17,7 +16,6 @@ export function AuthProvider({ children }) {
         return () => window.removeEventListener("storage", handleStorage)
     }, [])
 
-    // Guarda el token y el usuario que devolvió el backend
     function login(token, user) {
         localStorage.setItem("token", token)
         localStorage.setItem("user", JSON.stringify(user))

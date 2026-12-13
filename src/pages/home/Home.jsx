@@ -6,7 +6,6 @@ import "./Home.css"
 export default function Home() {
     return (
         <>
-            {/* BANNER */}
             <section className="banner">
                 <div className="banner__overlay">
                     <div className="banner__content container-custom">
@@ -31,7 +30,6 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* HERO */}
             <section className="hero">
                 <div className="hero__container container-custom">
                     <div className="hero__content">
@@ -58,10 +56,8 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* FEATURED PRODUCTS — viene de MockAPI */}
             <ProductContainer />
 
-            {/* FEATURES */}
             <section className="features">
                 <div className="container-custom">
                     <div className="features__container">

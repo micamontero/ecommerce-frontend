@@ -20,14 +20,12 @@ function Header() {
                 className="navbar container-custom"
                 aria-label="Menú principal"
             >
-                {/* LOGO + TOGGLER */}
                 <div className="navbar__top">
                     <Link to="/" className="navbar__logo" onClick={closeMenu}>
                         <span className="navbar__brand">AURA</span>
                         <span className="navbar__tagline">COFFEE ROASTERS</span>
                     </Link>
 
-                    {/* BOTON HAMBURGUESA — manejado con useState */}
                     <button
                         className={`navbar-toggler ${menuOpen ? "navbar-toggler--open" : ""}`}
                         type="button"
@@ -40,7 +38,6 @@ function Header() {
                     </button>
                 </div>
 
-                {/* MENU */}
                 <div
                     className={`navbar-collapse ${menuOpen ? "navbar-collapse--open" : ""}`}
                     id="menuPrincipal"
@@ -89,6 +86,9 @@ function Header() {
 
                         {isAuthenticated ? (
                             <>
+                                <NavLink to="/orders" className="navbar__login" onClick={closeMenu}>
+                                    Mis pedidos
+                                </NavLink>
                                 <span className="navbar__user" title={user?.email}>
                                     {user?.avatar && (
                                         <img src={user.avatar} alt={user.name} className="navbar__avatar" />

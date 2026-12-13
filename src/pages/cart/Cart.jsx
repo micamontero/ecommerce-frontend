@@ -32,7 +32,6 @@ export default function Cart() {
             return
         }
 
-        // createOrder vacía el carrito, pero checkout necesita los productos
         const items = [...order]
         setProcessing(true)
 
@@ -42,22 +41,24 @@ export default function Cart() {
         } catch (error) {
             setProcessing(false)
             Swal.fire({
-                icon: "error",
-                title: "No pudimos crear la orden",
-                text: getErrorMessage(error),
+                icon: 'error',
+                title: 'No pudimos crear la orden',
+                text: getErrorMessage(error)
             })
             return
         }
 
+        const orderId = savedOrder?.orderId || savedOrder?.order?._id || savedOrder?.order?.id || savedOrder?.id || savedOrder?._id
         try {
-            await checkout(items, savedOrder?.id)
+            await checkout(items, orderId)
+            clearCart()
         } catch (error) {
             restoreCart(items)
             setProcessing(false)
             Swal.fire({
-                icon: "error",
-                title: "No pudimos iniciar el pago",
-                text: getErrorMessage(error, "Tu carrito sigue disponible. Intentá de nuevo."),
+                icon: 'error',
+                title: 'No pudimos iniciar el pago',
+                text: getErrorMessage(error, 'Tu carrito sigue disponible. Intenta de nuevo.')
             })
         }
     }
