@@ -52,6 +52,14 @@ En local, el backend se levanta en `http://localhost:3000`. Para producción, co
 | `admin@admin.com` | `1234` | admin |
 | `cliente@cliente.com` | `1234` | client |
 
+## Deploy en producción
+
+- Frontend: https://ecommerce-frontend-mix3.onrender.com
+- Backend: https://ecommerce-backend-a5r8.onrender.com
+- Repositorio backend: https://github.com/micamontero/ecommerce-backend
+
+> El plan gratuito de Render puede tardar unos segundos en responder tras inactividad.
+
 ## Desarrollado por
 
 **Micaela Montero** — Estudiante de Desarrollo Full Stack
